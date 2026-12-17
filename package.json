@@ -19,14 +19,14 @@
         "google maps"
     ],
     "author": "Ryan Chiang <ryan@featurable.com> (https://featurable.com)",
-    "homepage": "https://github.com/ryanschiang/react-google-reviews#readme",
+    "homepage": "https://github.com/featurable/react-google-reviews#readme",
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "https://github.com/ryanschiang/react-google-reviews.git"
+        "url": "https://github.com/featurable/react-google-reviews.git"
     },
     "bugs": {
-        "url": "https://github.com/ryanschiang/react-google-reviews/issues",
+        "url": "https://github.com/featurable/react-google-reviews/issues",
         "email": "ryan@featurable.com"
     },
     "devDependencies": {
