@@ -13,8 +13,12 @@ export function transformV2ReviewToV1(reviewV2: GoogleReviewV2): GoogleReview {
         },
         starRating: reviewV2.rating ? reviewV2.rating.value : 0,
         comment: reviewV2.text,
-        createTime: reviewV2.createdAt,
-        updateTime: reviewV2.updatedAt ?? null,
+        // `publishedAt` is when the review was posted on Google. `createdAt` /
+        // `updatedAt` are Featurable's own record timestamps and change on sync,
+        // so they must not be shown as the review date. The v2 API has no
+        // "edited on Google" time, so `updateTime` is always null.
+        createTime: reviewV2.publishedAt ?? null,
+        updateTime: null,
     };
 }
 

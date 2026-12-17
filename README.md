@@ -243,7 +243,7 @@ Please see the documentation for a list of CSS properties and examples of how to
 | nameDisplay?| `"fullNames" \| "firstAndLastInitials" \| "firstNamesOnly"` | How to display names on reviews |;
 | logoVariant? | `"logo" \| "icon" \| "none"` | How to display the Google logo |
 | maxCharacters? | `number` | When collapsed, the maximum number of characters to display in the review body |
-| dateDisplay? | `"relative" \| "absolute"` | How to display the review date |
+| dateDisplay? | `"relative" \| "absolute" \| "none"` | How to display the review date |
 | reviewVariant? | `"card" \| "testimonial"` | Review layout variations |
 | theme? | `"light" \| "dark"` | Color scheme of the component |
 | structuredData? | `boolean` | Whether to include JSON-LD structured data for SEO |

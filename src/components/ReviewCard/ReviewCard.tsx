@@ -635,7 +635,7 @@ const ReviewCardReviewer: React.FC<
                           )}
                 </p>
 
-                {(review.updateTime || review.createTime) && (
+                {dateDisplay !== "none" && (review.updateTime || review.createTime) && (
                     <p
                         css={[
                             reviewerDate,
