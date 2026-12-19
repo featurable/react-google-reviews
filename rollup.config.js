@@ -39,11 +39,45 @@ export default [
         extract: true, 
         minimize: true,
       }),
-      terser(),
+      // The components use hooks and context, so mark this bundle as a client
+      // module for React Server Components (e.g. the Next.js App Router).
+      // Added as a terser preamble: an output banner would be minified away.
+      terser({ format: { preamble: '"use client";' } }),
       analyze({
         summaryOnly: true,
       })
     ],
+  },
+  {
+    // Server-only entry point (react-google-reviews/server): no React, no CSS,
+    // and no "use client" directive.
+    input: "src/server.ts",
+    output: [
+      {
+        file: "dist/cjs/server.js",
+        format: "cjs",
+        sourcemap: true,
+      },
+      {
+        file: "dist/esm/server.js",
+        format: "esm",
+        sourcemap: true,
+      },
+    ],
+    plugins: [
+      typescript({
+        tsconfig: "./tsconfig.build.json",
+        // Declarations are already emitted by the main build above.
+        declaration: false,
+        declarationDir: undefined,
+      }),
+      terser(),
+    ],
+  },
+  {
+    input: "dist/esm/types/server.d.ts",
+    output: [{ file: "dist/server.d.ts", format: "esm" }],
+    plugins: [dts.default()],
   },
   {
     input: "dist/esm/types/index.d.ts",
