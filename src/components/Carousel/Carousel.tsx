@@ -25,6 +25,13 @@ const carousel = css`
     position: relative;
 `;
 
+// With a single review there is nothing to scroll to, so hide the arrows.
+const carouselSingleReview = css`
+    & > button {
+        display: none;
+    }
+`;
+
 const carouselBtn = css`
     position: absolute;
     top: 50%;
@@ -192,25 +199,9 @@ export const Carousel: FC<
         return carouselSpeed == null ? 3000 : carouselSpeed;
     }, [carouselSpeed]);
 
-    function extendArray<T>(array: T[], targetLength: number): T[] {
-        if (array.length === 0) {
-            return [];
-        }
-
-        const result: T[] = [...array];
-
-        while (result.length < targetLength) {
-            const remaining = targetLength - result.length;
-            const itemsToCopy = Math.min(result.length, remaining);
-            result.push(...result.slice(0, itemsToCopy));
-        }
-
-        return result;
-    }
-
     return (
         <div
-            css={carousel}
+            css={[carousel, reviews.length <= 1 && carouselSingleReview]}
             role="region"
             aria-label="Customer Reviews Carousel"
             className={carouselClassName}
@@ -363,7 +354,6 @@ export const Carousel: FC<
                                 : reviews.length < 2
                                 ? reviews.length
                                 : 2,
-                            initialSlide: reviews.length < 2 ? 1 : 2,
                         },
                     },
                     {
@@ -375,10 +365,7 @@ export const Carousel: FC<
                     },
                 ]}
             >
-                {(reviews.length < maxItems
-                    ? extendArray(reviews, maxItems)
-                    : reviews
-                ).map((review, index) => {
+                {reviews.map((review, index) => {
                     return (
                         <div
                             css={carouselCard}
