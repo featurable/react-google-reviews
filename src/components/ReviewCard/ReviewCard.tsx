@@ -302,6 +302,8 @@ export const ReviewCard: FC<ReviewCardProps & ReviewCardCSSProps> = ({
 
                     {hasMore && (
                         <button
+                            type="button"
+                            aria-expanded={isOpen}
                             onClick={() => setIsOpen(!isOpen)}
                             css={[
                                 readMore,
@@ -578,6 +580,8 @@ const ReviewCardReviewer: React.FC<
                     review.reviewer.profilePhotoUrl && (
                         <img
                             src={review.reviewer.profilePhotoUrl}
+                            // Decorative: the reviewer's name is shown right next to it.
+                            alt=""
                             onError={() => {
                                 setFallback(true);
                             }}

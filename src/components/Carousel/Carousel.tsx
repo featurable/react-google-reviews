@@ -217,6 +217,7 @@ export const Carousel: FC<
             style={carouselStyle}
         >
             <button
+                type="button"
                 onClick={() => slider?.current?.slickPrev()}
                 css={[
                     carouselBtn,
@@ -225,8 +226,7 @@ export const Carousel: FC<
                         ? carouselBtnLight
                         : carouselBtnDark,
                 ]}
-                role="button"
-                aria-description="Previous Review"
+                aria-label="Previous review"
                 className={clsx(
                     carouselBtnClassName,
                     carouselBtnLeftClassName,
@@ -243,6 +243,8 @@ export const Carousel: FC<
                 }}
             >
                 <svg
+                    aria-hidden="true"
+                    focusable="false"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
                     viewBox="0 0 24 24"
@@ -260,6 +262,7 @@ export const Carousel: FC<
                 </svg>
             </button>
             <button
+                type="button"
                 onClick={() => slider?.current?.slickNext()}
                 css={[
                     carouselBtn,
@@ -268,8 +271,7 @@ export const Carousel: FC<
                         ? carouselBtnLight
                         : carouselBtnDark,
                 ]}
-                role="button"
-                aria-description="Next Review"
+                aria-label="Next review"
                 className={clsx(
                     carouselBtnClassName,
                     carouselBtnRightClassName,
@@ -286,6 +288,8 @@ export const Carousel: FC<
                 }}
             >
                 <svg
+                    aria-hidden="true"
+                    focusable="false"
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
                     viewBox="0 0 24 24"
@@ -328,6 +332,7 @@ export const Carousel: FC<
                 focusOnSelect={accessibility}
                 customPaging={(i) => (
                     <button
+                        type="button"
                         tabIndex={0}
                         aria-label={`Review ${i + 1}`}
                     >
