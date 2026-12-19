@@ -114,30 +114,37 @@ Prerequisites:
 3. Find the Google Place ID using the [Place ID Finder](https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder)
 
 ```jsx
-import { ReactGoogleReviews, dangerouslyFetchPlaceReviews } from "react-google-reviews";
+import { ReactGoogleReviews } from "react-google-reviews";
+import { dangerouslyFetchPlaceReviews } from "react-google-reviews/server";
 import "react-google-reviews/dist/index.css";
 
 /**
- * Example using NextJS server component
+ * Example using a Next.js App Router server component
  */
 async function ReviewsPage() {
   const placeId = "ChIJN1t_tDeuEmsRU..."; // Google Place ID
-  const apiKey = "AIzaSyD..."; // Google API Key
+  const apiKey = process.env.GOOGLE_PLACES_API_KEY; // Google API Key
 
   // IMPORTANT: Only fetch reviews server-side to avoid exposing API key
-  const reviews = await dangerouslyFetchPlaceReviews(placeId, apiKey)
+  const result = await dangerouslyFetchPlaceReviews(placeId, apiKey);
+  const reviews = result.success ? result.reviews : [];
 
-  return (
-    // Carousel and other layouts require wrapping ReactGoogleReviews in a client component
-    <ReactGoogleReviews layout="badge" reviews={reviews} />
-  );
+  return <ReactGoogleReviews layout="carousel" reviews={reviews} />;
 }
 
 export default ReviewsPage;
 ```
 
+`dangerouslyFetchPlaceReviews` returns `{ success: true, reviews }` or `{ success: false, error }`, so check `success` before using `reviews`.
+
 > [!NOTE]
 > The Google Places API **only returns the 5 most recent reviews.** If you need more reviews or want to customize which reviews are returned, consider using the [free Featurable API](https://featurable.com/).
+
+### React Server Components (Next.js App Router)
+
+- **Fetch on the server** by importing `dangerouslyFetchPlaceReviews` from `react-google-reviews/server`. That entry point doesn't load React or the components, so it works in server components, server actions and route handlers. Importing it from `react-google-reviews` there fails with `createContext only works in Client Components`.
+- **Render `<ReactGoogleReviews>`** directly from a server component. The component is marked `"use client"`, so you don't need your own client wrapper.
+- **Function props** (`renderer`, `getRelativeDate`, `getAbsoluteDate`, `badgeSubheadingFormatter`) can't be passed from a server component to a client component. To use them, render `<ReactGoogleReviews>` from a component of your own marked `"use client"`.
 
 ## Configuration
 

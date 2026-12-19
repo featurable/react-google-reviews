@@ -75,9 +75,22 @@
             "require": "./dist/cjs/index.js",
             "default": "./dist/esm/index.js"
         },
+        "./server": {
+            "types": "./dist/server.d.ts",
+            "import": "./dist/esm/server.js",
+            "require": "./dist/cjs/server.js",
+            "default": "./dist/esm/server.js"
+        },
         "./dist/index.css": "./dist/index.css",
         "./index.css": "./dist/index.css",
         "./package.json": "./package.json"
+    },
+    "typesVersions": {
+        "*": {
+            "server": [
+                "./dist/server.d.ts"
+            ]
+        }
     },
     "peerDependencies": {
         "@types/react": "^18.0.0 || ^19.0.0",
