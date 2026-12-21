@@ -9,6 +9,7 @@ import {
     ErrorStateCSSProps,
     LoadingStateCSSProps,
     ReviewCardCSSProps,
+    SummaryCSSProps,
 } from '../../types/cssProps';
 import {
     DateDisplay,
@@ -25,6 +26,7 @@ import { Badge } from '../Badge/Badge';
 import { Carousel } from '../Carousel/Carousel';
 import { ErrorState } from '../State/ErrorState';
 import { LoadingState } from '../State/LoadingState';
+import { Summary } from '../Summary/Summary';
 import { isV2Response, transformV2ResponseToV1 } from '../../utils/apiTransformers';
 
 type StructuredDataProps = {
@@ -244,8 +246,35 @@ type ReactGoogleReviewsCarouselProps = ReactGoogleReviewsBasePropsWithRequired &
      * Default: true
      */
     showDots?: boolean;
+
+    /**
+     * Show a summary bar above the carousel with the average rating and total review count.
+     * Needs `averageRating` and `totalReviewCount`: these are fetched automatically with
+     * `featurableId`, and must be passed as props when passing `reviews`.
+     * Default: false
+     */
+    showSummary?: boolean;
+
+    /**
+     * Label for the summary bar.
+     * Default: "Google Reviews"
+     */
+    summaryLabel?: string;
+
+    /**
+     * Function to format the review count in the summary bar.
+     * Default: (totalReviewCount) => `Based on ${totalReviewCount} reviews`
+     */
+    summaryReviewCountFormatter?: (totalReviewCount: number) => string;
+
+    /**
+     * Google profile URL to link from the summary bar, if manually fetching Google Places API and passing `reviews`.
+     * This is automatically fetched when passing `featurableId`.
+     */
+    profileUrl?: string;
 } & CarouselCSSProps &
-    ReviewCardCSSProps;
+    ReviewCardCSSProps &
+    SummaryCSSProps;
 
 type ReactGoogleReviewsBadgeProps = ReactGoogleReviewsBasePropsWithRequired & {
     layout: 'badge';
@@ -331,7 +360,7 @@ const ReactGoogleReviews: React.FC<ReactGoogleReviewsProps> = ({ ...props }) => 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
     const [profileUrl, setProfileUrl] = useState<string | null>(
-        props.layout === 'badge' ? (props.profileUrl ?? null) : null
+        props.layout === 'badge' || props.layout === 'carousel' ? (props.profileUrl ?? null) : null
     );
     const [totalReviewCount, setTotalReviewCount] = useState<number | null>(props.totalReviewCount ?? null);
     const [averageRating, setAverageRating] = useState<number | null>(props.averageRating ?? null);
@@ -443,6 +472,33 @@ const ReactGoogleReviews: React.FC<ReactGoogleReviewsProps> = ({ ...props }) => 
 }
 `}
                 </script>
+            )}
+
+            {props.layout === 'carousel' && props.showSummary && averageRating !== null && totalReviewCount !== null && (
+                <Summary
+                    averageRating={averageRating}
+                    totalReviewCount={totalReviewCount}
+                    profileUrl={profileUrl}
+                    theme={props.theme}
+                    summaryLabel={props.summaryLabel}
+                    summaryReviewCountFormatter={props.summaryReviewCountFormatter}
+                    summaryClassName={props.summaryClassName}
+                    summaryStyle={props.summaryStyle}
+                    summaryLightClassName={props.summaryLightClassName}
+                    summaryLightStyle={props.summaryLightStyle}
+                    summaryDarkClassName={props.summaryDarkClassName}
+                    summaryDarkStyle={props.summaryDarkStyle}
+                    summaryGoogleIconClassName={props.summaryGoogleIconClassName}
+                    summaryGoogleIconStyle={props.summaryGoogleIconStyle}
+                    summaryLabelClassName={props.summaryLabelClassName}
+                    summaryLabelStyle={props.summaryLabelStyle}
+                    summaryRatingClassName={props.summaryRatingClassName}
+                    summaryRatingStyle={props.summaryRatingStyle}
+                    summaryStarsClassName={props.summaryStarsClassName}
+                    summaryStarsStyle={props.summaryStarsStyle}
+                    summaryReviewCountClassName={props.summaryReviewCountClassName}
+                    summaryReviewCountStyle={props.summaryReviewCountStyle}
+                />
             )}
 
             {props.layout === 'carousel' && (

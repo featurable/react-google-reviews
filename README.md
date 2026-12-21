@@ -168,6 +168,14 @@ There are three layout options currently available:
 
 ![Carousel Layout](public/images/carousel-example.png)
 
+To show a summary bar above the carousel with the average rating and total number of reviews, add `showSummary`:
+
+```jsx
+ <ReactGoogleReviews layout="carousel" featurableId={featurableWidgetId} showSummary />
+```
+
+With `featurableId`, the rating, review count and profile link are fetched for you. When passing `reviews` yourself, also pass `averageRating` and `totalReviewCount` (and optionally `profileUrl`), otherwise the summary bar isn't shown.
+
 3. **Custom renderer**: Render reviews using a custom function
 
 ```jsx
@@ -291,6 +299,12 @@ Please see the documentation for a list of CSS properties and examples of how to
 | getRelativeDate? | `(date: Date) => string` | Formatting function for relative dates. |
 | getAbsoluteDate? | `(date: Date) => string` | Formatting function for absolute dates. |
 | showDots? | `boolean` | Whether to show/hide navigation dots in the carousel |
+| showSummary? | `boolean` | Show a summary bar above the carousel with the average rating and total review count. Default: `false` |
+| summaryLabel? | `string` | Label for the summary bar. Default: `"Google Reviews"` |
+| summaryReviewCountFormatter? | `(totalReviewCount: number) => string` | Function to format the review count in the summary bar. Default: ``(n) => `Based on ${n} reviews` `` |
+| profileUrl? | `string` | Link to Google Business profile for the summary bar, if manually fetching reviews via Place API. Using Featurable API will automatically supply this URL. |
+
+The summary bar can be styled with `summaryClassName` / `summaryStyle` (plus `summaryLight…` / `summaryDark…` variants), `summaryGoogleIcon…`, `summaryLabel…`, `summaryRating…`, `summaryStars…` and `summaryReviewCount…` `ClassName` / `Style` props.
 
 ### Badge Props
 
