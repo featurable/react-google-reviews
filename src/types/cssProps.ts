@@ -160,6 +160,32 @@ export type CarouselCSSProps = {
     carouselCardStyle?: React.CSSProperties;
 };
 
+export type SummaryCSSProps = {
+    summaryClassName?: string;
+    summaryStyle?: React.CSSProperties;
+
+    summaryLightClassName?: string;
+    summaryLightStyle?: React.CSSProperties;
+
+    summaryDarkClassName?: string;
+    summaryDarkStyle?: React.CSSProperties;
+
+    summaryGoogleIconClassName?: string;
+    summaryGoogleIconStyle?: React.CSSProperties;
+
+    summaryLabelClassName?: string;
+    summaryLabelStyle?: React.CSSProperties;
+
+    summaryRatingClassName?: string;
+    summaryRatingStyle?: React.CSSProperties;
+
+    summaryStarsClassName?: string;
+    summaryStarsStyle?: React.CSSProperties;
+
+    summaryReviewCountClassName?: string;
+    summaryReviewCountStyle?: React.CSSProperties;
+};
+
 export type ErrorStateCSSProps = {
     errorClassName?: string;
     errorStyle?: React.CSSProperties;
