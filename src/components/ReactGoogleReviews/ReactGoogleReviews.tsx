@@ -285,6 +285,13 @@ const parent = css`
         'Segoe UI Emoji', 'Segoe UI Symbol';
 `;
 
+// Inside a flex or grid parent, the carousel would otherwise size itself to
+// its (very wide) slide track and push the page wider than the screen.
+const carouselParent = css`
+    min-width: 0;
+    width: 100%;
+`;
+
 const ReactGoogleReviews: React.FC<ReactGoogleReviewsProps> = ({ ...props }) => {
     if (props.totalReviewCount != null && (props.totalReviewCount < 0 || !Number.isInteger(props.totalReviewCount))) {
         throw new Error('totalReviewCount must be a positive integer');
@@ -408,7 +415,7 @@ const ReactGoogleReviews: React.FC<ReactGoogleReviewsProps> = ({ ...props }) => 
     }
 
     return (
-        <div css={parent} className="">
+        <div css={[parent, props.layout === 'carousel' && carouselParent]} className="">
             {props.structuredData && averageRating !== null && totalReviewCount !== null && (
                 <script type="application/ld+json">
                     {`{
