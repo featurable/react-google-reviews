@@ -16,6 +16,7 @@ import {
     ReviewVariant,
     Theme,
 } from "../../types/review";
+import { useViewportMaxItems } from "../../utils/useViewportMaxItems";
 import { ReviewCard } from "../ReviewCard/ReviewCard";
 
 const carousel = css`
@@ -199,6 +200,11 @@ export const Carousel: FC<
         return carouselSpeed == null ? 3000 : carouselSpeed;
     }, [carouselSpeed]);
 
+    // Fewer reviews per view on narrow screens: 1 up to 640px wide, 2 up to 768px.
+    const viewportMaxItems = useViewportMaxItems();
+    const slidesToShow = Math.min(reviews.length, maxItems, viewportMaxItems);
+    const slidesToScroll = autoplay ? 1 : slidesToShow;
+
     return (
         <div
             css={[carousel, reviews.length <= 1 && carouselSingleReview]}
@@ -302,18 +308,8 @@ export const Carousel: FC<
                 dots={showDots}
                 infinite={true}
                 speed={500}
-                slidesToShow={
-                    reviews.length < maxItems
-                        ? reviews.length
-                        : maxItems
-                }
-                slidesToScroll={
-                    autoplay
-                        ? 1
-                        : reviews.length < maxItems
-                        ? reviews.length
-                        : maxItems
-                }
+                slidesToShow={slidesToShow}
+                slidesToScroll={slidesToScroll}
                 className=""
                 ref={slider}
                 autoplay={autoplay}
@@ -330,45 +326,6 @@ export const Carousel: FC<
                         {i + 1}
                     </button>
                 )}
-                responsive={[
-                    {
-                        breakpoint: 1280,
-                        settings: {
-                            slidesToShow:
-                                reviews.length < maxItems
-                                    ? reviews.length
-                                    : maxItems,
-                            slidesToScroll: autoplay
-                                ? 1
-                                : reviews.length < maxItems
-                                ? reviews.length
-                                : maxItems,
-                            infinite: true,
-                            dots: showDots,
-                        },
-                    },
-                    {
-                        breakpoint: 768,
-                        settings: {
-                            slidesToShow:
-                                reviews.length < 2
-                                    ? reviews.length
-                                    : 2,
-                            slidesToScroll: autoplay
-                                ? 1
-                                : reviews.length < 2
-                                ? reviews.length
-                                : 2,
-                        },
-                    },
-                    {
-                        breakpoint: 640,
-                        settings: {
-                            slidesToShow: 1,
-                            slidesToScroll: 1,
-                        },
-                    },
-                ]}
             >
                 {reviews.map((review, index) => {
                     return (
